@@ -1,4 +1,11 @@
-import { Component, DestroyRef, inject, OnInit } from '@angular/core';
+import {
+  Component,
+  DestroyRef,
+  effect,
+  inject,
+  OnInit,
+  signal,
+} from '@angular/core';
 
 import { interval, map } from 'rxjs';
 
@@ -10,19 +17,31 @@ import { interval, map } from 'rxjs';
 export class AppComponent implements OnInit {
   private destroyRef = inject(DestroyRef);
 
-  ngOnInit() {
-    const subscription = interval(5000)
-      .pipe(
-        map((val) => {
-          return val * 10;
-        }),
-      )
-      .subscribe({
-        next: (val) => console.log(val),
-      });
+  clickCount = signal(0);
 
-    this.destroyRef.onDestroy(() => {
-      subscription.unsubscribe();
+  constructor() {
+    effect(() => {
+      console.log(`Clicked Button ${this.clickCount} times`);
+      console.log(`Clicked Button ${this.clickCount()} times`);
     });
+  }
+
+  ngOnInit() {
+    // const subscription = interval(5000)
+    //   .pipe(
+    //     map((val) => {
+    //       return val * 10;
+    //     }),
+    //   )
+    //   .subscribe({
+    //     next: (val) => console.log(val),
+    //   });
+    // this.destroyRef.onDestroy(() => {
+    //   subscription.unsubscribe();
+    // });
+  }
+
+  onClick() {
+    this.clickCount.update((prevCount) => prevCount + 1);
   }
 }
