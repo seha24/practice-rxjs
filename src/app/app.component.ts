@@ -6,7 +6,7 @@ import {
   OnInit,
   signal,
 } from '@angular/core';
-import { toObservable } from '@angular/core/rxjs-interop';
+import { toObservable, toSignal } from '@angular/core/rxjs-interop';
 
 import { interval, map } from 'rxjs';
 
@@ -20,6 +20,14 @@ export class AppComponent implements OnInit {
 
   clickCount = signal(0);
   clickCount$ = toObservable(this.clickCount);
+
+  interval$ = interval(3000);
+  // intervalSignal = toSignal(this.interval$); //Observalble hae no initial value, when turned to Signal it gets an undefined value
+  intervalSignal = toSignal(this.interval$, { initialValue: 0 });
+  // intervalSignal = toSignal(this.interval$, {
+  //   initialValue: 0,
+  //   manualCleanup: true,
+  // });
 
   constructor() {
     // effect(() => {
